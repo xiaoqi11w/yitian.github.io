@@ -2237,5 +2237,90 @@
     <script src="js/onboarding.js"></script> 
     <script src="js/listeners.js"></script>
     <script src="js/app.js"></script>
+     <style>
+    /* 强行把麦克风悬浮在屏幕右下角，绝不破坏你的原版排版 */
+    #floating-voice-btn {
+        position: fixed;
+        bottom: 80px; /* 距离底部的高度，避开发送按钮 */
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        background-color: #007aff; /* 这里是改好的蓝色 */
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 99999;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #floating-voice-btn:active {
+        transform: scale(0.9);
+    }
+</style>
+
+<button id="floating-voice-btn" onclick="startVoice()">🎤</button>
+
+<script>
+    let voiceRecognition = null;
+    let isRecording = false;
+
+    function startVoice() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert("你的浏览器不支持语音，请用苹果Safari或电脑Chrome/Edge打开！");
+            return;
+        }
+
+        if (!voiceRecognition) {
+            voiceRecognition = new SpeechRecognition();
+            voiceRecognition.lang = 'zh-CN';
+            voiceRecognition.interimResults = true;
+            voiceRecognition.continuous = false;
+
+            voiceRecognition.onstart = function() {
+                isRecording = true;
+                document.getElementById('floating-voice-btn').innerText = '🔴'; 
+            };
+
+            voiceRecognition.onresult = function(event) {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    transcript += event.results[i][0].transcript;
+                }
+                
+                // 暴力寻找页面上所有的输入框，把文字塞进去
+                let chatInputs = document.querySelectorAll('input[type="text"], textarea');
+                if (chatInputs.length > 0) {
+                    // 取最后一个输入框（通常在最底部）
+                    let targetInput = chatInputs[chatInputs.length - 1];
+                    targetInput.value = transcript;
+                    // 触发输入事件，让原作者的发送按钮能识别到有文字了
+                    targetInput.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            };
+
+            voiceRecognition.onend = function() {
+                isRecording = false;
+                document.getElementById('floating-voice-btn').innerText = '🎤';
+            };
+
+            voiceRecognition.onerror = function(event) {
+                document.getElementById('floating-voice-btn').innerText = '🎤';
+            };
+        }
+
+        if (isRecording) {
+            voiceRecognition.stop();
+        } else {
+            try {
+                voiceRecognition.start();
+            } catch(e) {}
+        }
+    }
+</script>   
 </body>
 </html>
