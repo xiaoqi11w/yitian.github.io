@@ -2237,5 +2237,141 @@
     <script src="js/onboarding.js"></script> 
     <script src="js/listeners.js"></script>
     <script src="js/app.js"></script>
+    <style>
+    /* 右下角悬浮录音按钮（保持不变） */
+    #wechat-voice-btn {
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        background-color: #007aff; 
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 99999;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+    #wechat-voice-btn.recording {
+        background-color: #ff3b30; 
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(255, 59, 48, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+    }
+
+    /* 🌟 专属高级语音气泡样式（自动适配你的背景） */
+    .my-perfect-voice-bubble {
+        background: rgba(255, 255, 255, 0.85); /* 半透明白色，和你的UI完美融合 */
+        backdrop-filter: blur(10px); /* 毛玻璃效果 */
+        padding: 10px 15px;
+        border-radius: 20px; /* 大圆角 */
+        margin: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        max-width: 220px;
+        margin-left: auto; /* 自动靠右对齐 */
+        margin-right: 15px;
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    /* 语音条前面的小图标 */
+    .my-perfect-voice-bubble::before {
+        content: "🔊";
+        font-size: 18px;
+    }
+    /* 播放器样式去边框 */
+    .my-perfect-voice-bubble audio {
+        height: 35px;
+        width: 100%;
+        outline: none;
+    }
+    @keyframes popIn {
+        from { opacity: 0; transform: scale(0.8) translateY(20px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+</style>
+
+<button id="wechat-voice-btn" title="按住说话，松开结束">🎤</button>
+
+<script>
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+    const recordBtn = document.getElementById('wechat-voice-btn');
+
+    // 寻找最大的可滚动容器（聊天记录区）
+    function findChatContainer() {
+        const divs = document.querySelectorAll('div');
+        let container = null;
+        let maxHeight = 0;
+        divs.forEach(div => {
+            if (div.scrollHeight > div.clientHeight && div.clientHeight > 300) {
+                if (div.scrollHeight > maxHeight) {
+                    maxHeight = div.scrollHeight;
+                    container = div;
+                }
+            }
+        });
+        return container || document.body; // 找不到就扔body里
+    }
+
+    recordBtn.addEventListener('mousedown', async (e) => {
+        e.preventDefault();
+        if (isRecording) return;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const audioUrl = URL.createObjectURL(audioBlob);
+                
+                // 创建专属语音气泡
+                const bubble = document.createElement('div');
+                bubble.className = 'my-perfect-voice-bubble'; // 套上我们的专属样式
+                bubble.innerHTML = `<audio controls src="${audioUrl}"></audio>`;
+                
+                const chatContainer = findChatContainer();
+                chatContainer.appendChild(bubble);
+                chatContainer.scrollTop = chatContainer.scrollHeight; // 自动滚到底部
+                
+                audioChunks = [];
+            };
+
+            mediaRecorder.start();
+            isRecording = true;
+            recordBtn.classList.add('recording');
+            recordBtn.innerText = '松开';
+            recordBtn.style.fontSize = '12px';
+        } catch (err) {
+            alert("麦克风开启失败，请确保允许麦克风权限，并且不要在微信内打开！");
+        }
+    });
+
+    recordBtn.addEventListener('mouseup', () => {
+        if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+            mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            isRecording = false;
+            recordBtn.classList.remove('recording');
+            recordBtn.innerText = '🎤';
+            recordBtn.style.fontSize = '24px';
+        }
+    });
+</script>
 </body>
 </html>
