@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" sizes="192x192" href="https://file.youtochat.com/images/20260216/1771224856844_qdqqd.jpeg">
     <link rel="apple-touch-icon" href="https://file.youtochat.com/images/20260216/1771224856844_qdqqd.jpeg">
-    <meta name="apple-mobile-web-app-title" content="ʚ𝑳𝑶𝑽𝑬ɞ">
+    <meta name="apple-mobile-web-app-title" content="??????????">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -234,7 +234,7 @@
                 <i class="fas fa-heart" style="font-size:52px;opacity:0.55;color:var(--accent-color);"></i>
                 <i class="fas fa-comment-dots" style="position:absolute;bottom:-6px;right:-10px;font-size:26px;opacity:0.65;color:var(--accent-color);"></i>
             </div>
-            <p style="font-size:15px;font-weight:600;color:var(--accent-color);opacity:0.9;letter-spacing:1px;">✦ 我们的故事，始于此刻 ✦</p>
+            <p style="font-size:15px;font-weight:600;color:var(--accent-color);opacity:0.9;letter-spacing:1px;">? 我们的故事，始于此刻 ?</p>
             <p style="font-size:12px;margin-top:8px;opacity:0.65;letter-spacing:0.5px;color:var(--text-secondary);">说点什么，让对话开始吧</p>
     </div>
     <div id="typing-indicator-wrapper">
@@ -254,7 +254,7 @@
     <div id="ti-settings-modal">
         <div id="ti-settings-panel">
             <div class="ti-settings-header">
-                <div class="ti-settings-icon">💬</div>
+                <div class="ti-settings-icon">??</div>
                 <div>
                     <div class="ti-settings-title">正在输入</div>
                 </div>
@@ -263,7 +263,7 @@
             <div class="ti-settings-body">
                 <div class="ti-settings-row">
                     <div class="ti-settings-row-label">
-                        <div class="ti-settings-row-icon">❤︎</div>
+                        <div class="ti-settings-row-icon">??</div>
                         <div>
                             <div class="ti-settings-row-text">显示头像</div>
                             <div class="ti-settings-row-sub">在指示器左侧显示对方头像</div>
@@ -1339,11 +1339,11 @@
                 <div class="cs-panel" id="cs-panel-names">
                     <p class="cs-group-label">聊天昵称</p>
                     <div class="cs-name-row">
-                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改梦角的昵称';ni.value=(typeof settings!=='undefined'?settings.partnerName:'梦角');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.partnerName=n;var pEls=document.querySelectorAll('.username[data-role=partner],.partner-name,.contact-name');pEls.forEach(function(el){el.textContent=n;});if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('梦角昵称已更新为「'+n+'」✦','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
+                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改梦角的昵称';ni.value=(typeof settings!=='undefined'?settings.partnerName:'梦角');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.partnerName=n;var pEls=document.querySelectorAll('.username[data-role=partner],.partner-name,.contact-name');pEls.forEach(function(el){el.textContent=n;});if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('梦角昵称已更新为「'+n+'」?','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
                             <i class="fas fa-user"></i>
                             <span>修改梦角名称</span>
                         </button>
-                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改我的昵称';ni.value=(typeof settings!=='undefined'?settings.myName:'我');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.myName=n;if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('我的昵称已更新为「'+n+'」✦','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
+                        <button class="cs-name-btn" onclick="(function(){var m=document.getElementById('edit-modal'),ti=m.querySelector('#edit-modal-title'),ni=m.querySelector('#name-input'),sb=m.querySelector('#save-name');ti.textContent='修改我的昵称';ni.value=(typeof settings!=='undefined'?settings.myName:'我');sb.disabled=!ni.value.trim();sb.onclick=function(){var n=ni.value.trim();if(n){settings.myName=n;if(typeof throttledSaveData==='function')throttledSaveData();if(typeof updateUI==='function')updateUI();if(typeof showNotification==='function')showNotification('我的昵称已更新为「'+n+'」?','success');}if(typeof hideModal==='function')hideModal(m);};if(typeof showModal==='function')showModal(m,ni);})()" >
                             <i class="fas fa-user-circle"></i>
                             <span>修改我方名称</span>
                         </button>
@@ -1830,7 +1830,7 @@
                                 </div>
                                 <div>
                                     <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:5px;">每日寄语 <span style="opacity:0.6;">（每行一条，随机显示）</span></label>
-                                    <textarea id="dg-edit-note" rows="5" placeholder="每行一条，如：&#10;今天也要元气满满，我在这里陪着你 ✦&#10;想你了，你有没有在想我呢" style="width:100%;padding:9px 12px;border:1px solid var(--border-color);border-radius:10px;font-size:13px;background:var(--primary-bg);color:var(--text-primary);outline:none;font-family:var(--font-family);resize:none;line-height:1.6;"></textarea>
+                                    <textarea id="dg-edit-note" rows="5" placeholder="每行一条，如：&#10;今天也要元气满满，我在这里陪着你 ?&#10;想你了，你有没有在想我呢" style="width:100%;padding:9px 12px;border:1px solid var(--border-color);border-radius:10px;font-size:13px;background:var(--primary-bg);color:var(--text-primary);outline:none;font-family:var(--font-family);resize:none;line-height:1.6;"></textarea>
                                 </div>
                                 <button onclick="saveDailyGreetingCustom()" style="width:100%;padding:11px;background:var(--accent-color);color:white;border:none;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-family);">
                                     <i class="fas fa-save" style="margin-right:6px;"></i>保存公告内容
@@ -1941,7 +1941,7 @@
                 <div class="ann-header-card-overlay" id="ann-header-card-overlay"></div>
                 <input type="file" id="ann-header-bg-input" accept="image/*" style="display:none;">
                 <div class="ann-header-card-inner">
-                    <span class="ann-header-icon" id="ann-header-icon">❤︎</span>
+                    <span class="ann-header-icon" id="ann-header-icon">??</span>
                     <span class="ann-header-label" id="ann-header-label">ANNIVERSARY</span>
                     <div class="ann-header-title" id="ann-header-title">纪念日</div>
                     <div class="ann-header-days" id="ann-header-days">0<span class="ann-header-days-unit">天</span></div>
@@ -2200,7 +2200,7 @@
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
                         <span id="dg-note-weather-text"></span>
                     </div>
-                    <div id="dg-note-text">今天也要元气满满，我在这里陪着你 ✦</div>
+                    <div id="dg-note-text">今天也要元气满满，我在这里陪着你 ?</div>
                 </div>
             </div>
             <div class="dg-footer">
@@ -2237,6 +2237,5 @@
     <script src="js/onboarding.js"></script> 
     <script src="js/listeners.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/desktop.js"></script>   
 </body>
 </html>
